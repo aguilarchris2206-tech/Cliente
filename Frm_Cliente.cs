@@ -28,6 +28,8 @@ namespace Cliente
         public Frm_Cliente()
         {
             InitializeComponent();
+            lblBanner.Parent = Banner;
+            lblBanner.BackColor = Color.Transparent;
         }
 
         private void Btn_Conectar_Click(object sender, EventArgs e)
@@ -96,27 +98,35 @@ namespace Cliente
                 {
                     MessageBox.Show(Exc.ToString());
                 }
-            pnlAsientos.Visible = true;
         }
 
         private void Bnt_Enviar_Click(object sender, EventArgs e)
         {
-            //-1
-            NetworkStream clientStream = client.GetStream();
-            buffer = encoder.GetBytes(Txt_Mensaje.Text.Trim());
-            clientStream.Write(buffer, 0, buffer.Length);
-            clientStream.Flush();
+            try
+            {
+                //-1
+                NetworkStream clientStream = client.GetStream();
+                buffer = encoder.GetBytes(Txt_Mensaje.Text.Trim());
+                clientStream.Write(buffer, 0, buffer.Length);
+                clientStream.Flush();
 
-            //-2
-            byte[] message2 = new byte[4096];
-            int bytesRead = clientStream.Read(message2, 0, 4096);
+                //-2
+                byte[] message2 = new byte[4096];
+                int bytesRead = clientStream.Read(message2, 0, 4096);
 
-            //-3
-            string message3 = encoder.GetString(message2, 0, bytesRead);
-            Txt_Mensaje.Text = message3;
+                //-3
+                string message3 = encoder.GetString(message2, 0, bytesRead);
+                Txt_Mensaje.Text = message3;
 
-            //-4
-            TraduccionTrama(message3);
+                //-4
+                TraduccionTrama(message3);
+            }
+            catch (Exception ex)
+            {
+                throw ex; 
+            }
+            
+            
         }
 
 
@@ -159,7 +169,11 @@ namespace Cliente
                     break;
             }
             lblEstado.Text = estado;
-            if (digito != "1" || trama.Length < LargoTrama) return;
+            if (digito != "1" || trama.Length < LargoTrama)
+            {
+                limpiarCompra();
+                return;
+            }
 
             //-3 
             string CodigoViaje = trama.Substring(1, 2);
@@ -203,6 +217,15 @@ namespace Cliente
             PintarMapa(Fila1, Asientos1, Fila2, Asientos2, AsientosDisponibles);
         }
 
+        private void limpiarCompra()
+        {
+            txtRuta.Clear();
+            txtBoxFila1.Clear();
+            txtBoxFila2.Clear();
+            txtBoxMonto.Clear();
+            pnlAsientos.Visible = false;
+        }
+
         private string GetAsientos(string asientos)
         {
             return string.Join(", ", asientos.Where(c => c != '0'));
@@ -210,13 +233,9 @@ namespace Cliente
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
+            limpiarCompra();
             Txt_Mensaje.Clear();
-            txtRuta.Clear();
-            txtBoxFila1.Clear();
-            txtBoxFila2.Clear();
-            txtBoxMonto.Clear();
             lblEstado.Text = "";
-            pnlAsientos.Visible = false;
         }
 
 
@@ -274,6 +293,12 @@ namespace Cliente
             }
 
             pnlAsientos.Visible = true;
+        }
+
+        private void lblBanner_Click(object sender, EventArgs e)
+        {
+            lblBanner.Parent = Banner;
+            lblBanner.BackColor = Color.Transparent;
         }
     } // Close Class    
 } //Close Namespace

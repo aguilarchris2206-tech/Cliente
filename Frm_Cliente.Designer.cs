@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Frm_Cliente));
             Txt_Mensaje = new TextBox();
             Bnt_Enviar = new Button();
             Btn_Conectar = new Button();
@@ -44,7 +45,6 @@
             lblText5 = new Label();
             txtBoxMonto = new TextBox();
             Banner = new PictureBox();
-            lblTexto6 = new Label();
             btnLimpiar = new Button();
             pnlAsientos = new Panel();
             pictureBox1 = new PictureBox();
@@ -115,6 +115,7 @@
             C1 = new Button();
             B1 = new Button();
             A1 = new Button();
+            lblBanner = new Label();
             ((System.ComponentModel.ISupportInitialize)Banner).BeginInit();
             pnlAsientos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -123,7 +124,7 @@
             // Txt_Mensaje
             // 
             Txt_Mensaje.Font = new Font("Arial", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Txt_Mensaje.Location = new Point(24, 217);
+            Txt_Mensaje.Location = new Point(24, 245);
             Txt_Mensaje.Margin = new Padding(3, 2, 3, 2);
             Txt_Mensaje.Multiline = true;
             Txt_Mensaje.Name = "Txt_Mensaje";
@@ -134,7 +135,7 @@
             // 
             Bnt_Enviar.Enabled = false;
             Bnt_Enviar.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Bnt_Enviar.Location = new Point(671, 531);
+            Bnt_Enviar.Location = new Point(671, 481);
             Bnt_Enviar.Margin = new Padding(3, 2, 3, 2);
             Bnt_Enviar.Name = "Bnt_Enviar";
             Bnt_Enviar.Size = new Size(110, 37);
@@ -146,7 +147,7 @@
             // Btn_Conectar
             // 
             Btn_Conectar.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Btn_Conectar.Location = new Point(543, 143);
+            Btn_Conectar.Location = new Point(543, 177);
             Btn_Conectar.Margin = new Padding(3, 2, 3, 2);
             Btn_Conectar.Name = "Btn_Conectar";
             Btn_Conectar.Size = new Size(108, 37);
@@ -158,7 +159,7 @@
             // Btn_Desconectar
             // 
             Btn_Desconectar.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Btn_Desconectar.Location = new Point(671, 143);
+            Btn_Desconectar.Location = new Point(671, 177);
             Btn_Desconectar.Margin = new Padding(3, 2, 3, 2);
             Btn_Desconectar.Name = "Btn_Desconectar";
             Btn_Desconectar.Size = new Size(132, 37);
@@ -170,7 +171,7 @@
             // Txt_Servidor
             // 
             Txt_Servidor.Font = new Font("Arial", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Txt_Servidor.Location = new Point(24, 143);
+            Txt_Servidor.Location = new Point(24, 177);
             Txt_Servidor.Name = "Txt_Servidor";
             Txt_Servidor.Size = new Size(502, 39);
             Txt_Servidor.TabIndex = 1;
@@ -179,7 +180,7 @@
             // 
             lblText2.AutoSize = true;
             lblText2.Font = new Font("Arial Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
-            lblText2.Location = new Point(24, 185);
+            lblText2.Location = new Point(24, 219);
             lblText2.Name = "lblText2";
             lblText2.Size = new Size(85, 30);
             lblText2.TabIndex = 6;
@@ -189,7 +190,7 @@
             // 
             lblText1.AutoSize = true;
             lblText1.Font = new Font("Arial Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
-            lblText1.Location = new Point(24, 110);
+            lblText1.Location = new Point(24, 144);
             lblText1.Name = "lblText1";
             lblText1.Size = new Size(132, 30);
             lblText1.TabIndex = 7;
@@ -198,8 +199,9 @@
             // lblEstado
             // 
             lblEstado.AutoSize = true;
+            lblEstado.BackColor = Color.Transparent;
             lblEstado.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
-            lblEstado.Location = new Point(24, 518);
+            lblEstado.Location = new Point(24, 546);
             lblEstado.Name = "lblEstado";
             lblEstado.Size = new Size(75, 22);
             lblEstado.TabIndex = 8;
@@ -209,7 +211,7 @@
             // 
             lblText3.AutoSize = true;
             lblText3.Font = new Font("Arial Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
-            lblText3.Location = new Point(24, 276);
+            lblText3.Location = new Point(24, 302);
             lblText3.Name = "lblText3";
             lblText3.Size = new Size(61, 27);
             lblText3.TabIndex = 9;
@@ -218,7 +220,7 @@
             // txtRuta
             // 
             txtRuta.Font = new Font("Arial Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
-            txtRuta.Location = new Point(105, 273);
+            txtRuta.Location = new Point(105, 299);
             txtRuta.Name = "txtRuta";
             txtRuta.ReadOnly = true;
             txtRuta.Size = new Size(391, 34);
@@ -228,7 +230,7 @@
             // 
             lblText4.AutoSize = true;
             lblText4.Font = new Font("Arial Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
-            lblText4.Location = new Point(24, 317);
+            lblText4.Location = new Point(24, 342);
             lblText4.Name = "lblText4";
             lblText4.Size = new Size(224, 27);
             lblText4.TabIndex = 11;
@@ -237,7 +239,7 @@
             // txtBoxFila1
             // 
             txtBoxFila1.Font = new Font("Arial", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
-            txtBoxFila1.Location = new Point(24, 347);
+            txtBoxFila1.Location = new Point(24, 375);
             txtBoxFila1.Name = "txtBoxFila1";
             txtBoxFila1.ReadOnly = true;
             txtBoxFila1.Size = new Size(472, 32);
@@ -246,7 +248,7 @@
             // txtBoxFila2
             // 
             txtBoxFila2.Font = new Font("Arial", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
-            txtBoxFila2.Location = new Point(24, 385);
+            txtBoxFila2.Location = new Point(24, 413);
             txtBoxFila2.Name = "txtBoxFila2";
             txtBoxFila2.ReadOnly = true;
             txtBoxFila2.Size = new Size(472, 32);
@@ -256,7 +258,7 @@
             // 
             lblText5.AutoSize = true;
             lblText5.Font = new Font("Arial Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
-            lblText5.Location = new Point(24, 430);
+            lblText5.Location = new Point(24, 456);
             lblText5.Name = "lblText5";
             lblText5.Size = new Size(171, 27);
             lblText5.TabIndex = 14;
@@ -265,7 +267,7 @@
             // txtBoxMonto
             // 
             txtBoxMonto.Font = new Font("Arial", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
-            txtBoxMonto.Location = new Point(24, 460);
+            txtBoxMonto.Location = new Point(24, 484);
             txtBoxMonto.Name = "txtBoxMonto";
             txtBoxMonto.ReadOnly = true;
             txtBoxMonto.Size = new Size(472, 32);
@@ -274,30 +276,20 @@
             // Banner
             // 
             Banner.BackColor = Color.Black;
+            Banner.BackgroundImage = (Image)resources.GetObject("Banner.BackgroundImage");
+            Banner.BackgroundImageLayout = ImageLayout.Stretch;
             Banner.BorderStyle = BorderStyle.FixedSingle;
             Banner.Dock = DockStyle.Top;
             Banner.Location = new Point(0, 0);
             Banner.Name = "Banner";
-            Banner.Size = new Size(1085, 90);
+            Banner.Size = new Size(1085, 126);
             Banner.TabIndex = 16;
             Banner.TabStop = false;
-            // 
-            // lblTexto6
-            // 
-            lblTexto6.AutoSize = true;
-            lblTexto6.BackColor = Color.Black;
-            lblTexto6.Font = new Font("Arial", 27.75F, FontStyle.Bold, GraphicsUnit.Point);
-            lblTexto6.ForeColor = Color.White;
-            lblTexto6.Location = new Point(442, 21);
-            lblTexto6.Name = "lblTexto6";
-            lblTexto6.Size = new Size(178, 44);
-            lblTexto6.TabIndex = 17;
-            lblTexto6.Text = "Boletería";
             // 
             // btnLimpiar
             // 
             btnLimpiar.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
-            btnLimpiar.Location = new Point(541, 531);
+            btnLimpiar.Location = new Point(541, 481);
             btnLimpiar.Margin = new Padding(3, 2, 3, 2);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(110, 37);
@@ -377,7 +369,7 @@
             pnlAsientos.Controls.Add(C1);
             pnlAsientos.Controls.Add(B1);
             pnlAsientos.Controls.Add(A1);
-            pnlAsientos.Location = new Point(809, 143);
+            pnlAsientos.Location = new Point(809, 177);
             pnlAsientos.Name = "pnlAsientos";
             pnlAsientos.Size = new Size(264, 381);
             pnlAsientos.TabIndex = 19;
@@ -1196,16 +1188,27 @@
             A1.Text = "A1";
             A1.UseVisualStyleBackColor = true;
             // 
+            // lblBanner
+            // 
+            lblBanner.AutoSize = true;
+            lblBanner.BackColor = Color.Transparent;
+            lblBanner.Font = new Font("Arial Black", 27.75F, FontStyle.Bold, GraphicsUnit.Point);
+            lblBanner.Location = new Point(466, 32);
+            lblBanner.Name = "lblBanner";
+            lblBanner.Size = new Size(207, 52);
+            lblBanner.TabIndex = 20;
+            lblBanner.Text = "Boletería";
+            // 
             // Frm_Cliente
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            BackgroundImageLayout = ImageLayout.Stretch;
+            BackgroundImageLayout = ImageLayout.None;
             ClientSize = new Size(1085, 591);
+            Controls.Add(lblBanner);
             Controls.Add(pnlAsientos);
             Controls.Add(btnLimpiar);
-            Controls.Add(lblTexto6);
             Controls.Add(Banner);
             Controls.Add(txtBoxMonto);
             Controls.Add(lblText5);
@@ -1250,7 +1253,6 @@
         private Label lblText5;
         private TextBox txtBoxMonto;
         private PictureBox Banner;
-        private Label lblTexto6;
         private Button btnLimpiar;
         private Panel pnlAsientos;
         private Button H1;
@@ -1321,5 +1323,6 @@
         private Button H3;
         private Button H2;
         private PictureBox pictureBox1;
+        private Label lblBanner;
     }
 }
